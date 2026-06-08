@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sakshi ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ffb6d9,#ffd6e8,#fff0f7);
+}
+
+.container{
+    text-align:center;
+    padding:40px;
+    max-width:800px;
+    z-index:2;
+}
+
+.card{
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(15px);
+    border-radius:30px;
+    padding:50px 35px;
+    box-shadow:0 10px 40px rgba(255,105,180,.25);
+}
+
+h1{
+    color:#ff1493;
+    font-size:4rem;
+    animation:pop 2s infinite;
+}
+
+h2{
+    color:#ff4da6;
+    margin-top:10px;
+    font-size:2rem;
+}
+
+.message{
+    margin-top:25px;
+    color:#7a2950;
+    font-size:1.2rem;
+    line-height:1.8;
+}
+
+.btn{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:#ff4da6;
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    background:#ff1493;
+}
+
+.hidden{
+    display:none;
+    margin-top:25px;
+    color:#ff1493;
+    font-size:1.4rem;
+    font-weight:bold;
+}
+
+.heart{
+    position:absolute;
+    color:#ff4da6;
+    font-size:25px;
+    animation:float 10s linear infinite;
+    opacity:.7;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-120px);
+    }
+}
+
+@keyframes pop{
+    0%,100%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.08);
+    }
+}
+
+.cake{
+    font-size:5rem;
+    margin-bottom:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+        <div class="cake">🎂</div>
+
+        <h1>Happy Birthday</h1>
+        <h2>Sakshi 💖</h2>
+
+        <p class="message">
+            Today is all about your smile, your happiness,
+            and all the beautiful moments that make you special.
+            🌸✨<br><br>
+
+            May your day be filled with love, laughter,
+            sweet surprises and endless happiness.
+            You deserve all the magic in the world. 💕
+        </p>
+
+        <button class="btn" onclick="showWish()">
+            Click for a Surprise 🎁
+        </button>
+
+        <div id="wish" class="hidden">
+            💗 You are amazing, Sakshi! 💗<br>
+            Wishing you the happiest birthday ever! 🎉🌹
+        </div>
+    </div>
+</div>
+
+<script>
+function showWish(){
+    document.getElementById("wish").style.display="block";
+}
+
+for(let i=0;i<40;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(5+Math.random()*8)+"s";
+    heart.style.fontSize=(15+Math.random()*30)+"px";
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
