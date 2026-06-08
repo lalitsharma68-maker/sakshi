@@ -19,47 +19,64 @@ body{
     justify-content:center;
     align-items:center;
     overflow:hidden;
-    background:linear-gradient(135deg,#ffb6d9,#ffd6e8,#fff0f7);
+    background:linear-gradient(135deg,#ffb3d9,#ffd6eb,#fff0f8);
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:0;
 }
 
 .container{
-    text-align:center;
-    padding:40px;
-    max-width:800px;
     z-index:2;
+    width:90%;
+    max-width:800px;
 }
 
 .card{
+    text-align:center;
     background:rgba(255,255,255,0.25);
-    backdrop-filter:blur(15px);
+    backdrop-filter:blur(18px);
     border-radius:30px;
     padding:50px 35px;
-    box-shadow:0 10px 40px rgba(255,105,180,.25);
+    box-shadow:0 10px 50px rgba(255,105,180,.25);
+    border:1px solid rgba(255,255,255,.4);
+}
+
+.cake{
+    font-size:5rem;
+    animation:bounce 2s infinite;
 }
 
 h1{
     color:#ff1493;
     font-size:4rem;
-    animation:pop 2s infinite;
+    text-shadow:0 0 15px rgba(255,20,147,.5);
+    margin-top:10px;
 }
 
 h2{
     color:#ff4da6;
     margin-top:10px;
-    font-size:2rem;
+    font-size:2.2rem;
 }
 
 .message{
     margin-top:25px;
-    color:#7a2950;
-    font-size:1.2rem;
+    font-size:1.15rem;
     line-height:1.8;
+    color:#7a2950;
 }
 
 .btn{
     margin-top:30px;
-    padding:15px 35px;
     border:none;
+    padding:15px 35px;
     border-radius:50px;
     background:#ff4da6;
     color:white;
@@ -73,20 +90,21 @@ h2{
     background:#ff1493;
 }
 
-.hidden{
+.surprise{
     display:none;
     margin-top:25px;
     color:#ff1493;
     font-size:1.4rem;
     font-weight:bold;
+    animation:fadeIn 1s;
 }
 
 .heart{
     position:absolute;
-    color:#ff4da6;
-    font-size:25px;
-    animation:float 10s linear infinite;
+    color:#ff69b4;
+    animation:float linear infinite;
     opacity:.7;
+    z-index:1;
 }
 
 @keyframes float{
@@ -94,70 +112,168 @@ h2{
         transform:translateY(100vh);
     }
     to{
-        transform:translateY(-120px);
+        transform:translateY(-150px);
     }
 }
 
-@keyframes pop{
-    0%,100%{
-        transform:scale(1);
-    }
-    50%{
-        transform:scale(1.08);
-    }
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
 }
 
-.cake{
-    font-size:5rem;
-    margin-bottom:15px;
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+@media(max-width:600px){
+    h1{
+        font-size:2.6rem;
+    }
+
+    h2{
+        font-size:1.6rem;
+    }
+
+    .message{
+        font-size:1rem;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<canvas id="fireworks"></canvas>
+
 <div class="container">
     <div class="card">
+
         <div class="cake">🎂</div>
 
         <h1>Happy Birthday</h1>
         <h2>Sakshi 💖</h2>
 
         <p class="message">
-            Today is all about your smile, your happiness,
-            and all the beautiful moments that make you special.
-            🌸✨<br><br>
-
-            May your day be filled with love, laughter,
-            sweet surprises and endless happiness.
-            You deserve all the magic in the world. 💕
+            Today is your special day, and the world feels a little more beautiful because of you. 🌸✨
+            <br><br>
+            May your smile shine brighter than the stars,
+            may your dreams bloom like flowers,
+            and may happiness follow you everywhere. 💕
+            <br><br>
+            Wishing you endless laughter, love, success,
+            and all the beautiful moments your heart deserves. 🌹🎉
         </p>
 
-        <button class="btn" onclick="showWish()">
-            Click for a Surprise 🎁
+        <button class="btn" onclick="showSurprise()">
+            Open Your Surprise 🎁
         </button>
 
-        <div id="wish" class="hidden">
-            💗 You are amazing, Sakshi! 💗<br>
-            Wishing you the happiest birthday ever! 🎉🌹
+        <div class="surprise" id="surprise">
+            💖 You are truly special, Sakshi! 💖<br>
+            May this year bring you endless happiness, love and beautiful memories. 🌹✨
         </div>
+
     </div>
 </div>
 
 <script>
-function showWish(){
-    document.getElementById("wish").style.display="block";
+function showSurprise(){
+    document.getElementById("surprise").style.display="block";
 }
 
-for(let i=0;i<40;i++){
+/* Floating Hearts */
+for(let i=0;i<50;i++){
     let heart=document.createElement("div");
     heart.className="heart";
     heart.innerHTML="❤";
+
     heart.style.left=Math.random()*100+"vw";
-    heart.style.animationDuration=(5+Math.random()*8)+"s";
     heart.style.fontSize=(15+Math.random()*30)+"px";
+    heart.style.animationDuration=(5+Math.random()*10)+"s";
+
     document.body.appendChild(heart);
 }
+
+/* Fireworks */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+window.addEventListener("resize",()=>{
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+});
+
+let particles=[];
+
+class Particle{
+    constructor(x,y,color){
+        this.x=x;
+        this.y=y;
+        this.color=color;
+        this.radius=Math.random()*3+2;
+        this.speedX=(Math.random()-0.5)*8;
+        this.speedY=(Math.random()-0.5)*8;
+        this.life=100;
+    }
+
+    update(){
+        this.x+=this.speedX;
+        this.y+=this.speedY;
+        this.life--;
+    }
+
+    draw(){
+        ctx.beginPath();
+        ctx.arc(this.x,this.y,this.radius,0,Math.PI*2);
+        ctx.fillStyle=this.color;
+        ctx.fill();
+    }
+}
+
+function createFirework(){
+    const x=Math.random()*canvas.width;
+    const y=Math.random()*canvas.height*0.5;
+
+    const colors=[
+        "#ff1493",
+        "#ff69b4",
+        "#ffb6c1",
+        "#ffffff",
+        "#ffd700"
+    ];
+
+    for(let i=0;i<80;i++){
+        particles.push(
+            new Particle(
+                x,
+                y,
+                colors[Math.floor(Math.random()*colors.length)]
+            )
+        );
+    }
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach((particle,index)=>{
+        particle.update();
+        particle.draw();
+
+        if(particle.life<=0){
+            particles.splice(index,1);
+        }
+    });
+
+    requestAnimationFrame(animate);
+}
+
+setInterval(createFirework,1500);
+animate();
 </script>
 
 </body>
